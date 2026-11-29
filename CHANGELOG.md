@@ -210,6 +210,18 @@ FA background at 48 mm panel width.
 
 ### Changed
 
+- **`DEFAULT_NPEAKS` raised from 1 to 2.** The TractoInferno evaluation reported
+  in the thesis (Section 4.3.3) satisfied the documented evidence gate on
+  `defaults.py` ("raise the default only if Dice improves across the board"):
+  mean Dice improved from 0.271 to 0.321, confirmed in three held-out subjects,
+  with no further gain at 3 or 5 retained peaks, at a consistent candidate-
+  specificity cost of 0.033 (≈4.1% relative). A plain `csttool run` now matches
+  the thesis's frozen configuration; `--npeaks 1` restores the previous
+  behaviour. `test_production_default_is_two` updates the previous
+  `test_production_default_is_one` gate. Note: runs that do not pass
+  `--npeaks` explicitly and previously relied on the default of 1 will produce
+  different (larger) tractograms after this change.
+
 - **One export path for every figure.** 22 call sites across the four stage
   visualization modules carried their own `dpi=150` and bbox/facecolor arguments,
   so `style.save_figure`'s documented dpi=200 policy described nothing that

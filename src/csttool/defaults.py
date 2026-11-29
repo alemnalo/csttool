@@ -52,13 +52,16 @@ DEFAULT_FIT_METHOD = "WLS"
 # EuDXDirectionGetter, documented as a "Deterministic Direction Getter based on
 # peak directions". This does not make tracking probabilistic.
 #
-# 1 remains the production default. >1 is under empirical validation and is not
-# yet a recommended setting. Prior observations carried over from the call site
-# (commit a6ac60e), to be confirmed by the TractoInferno sweep:
+# 2 is the production default since the TractoInferno evaluation (reported in
+# the thesis, Section 4.3.3) satisfied the previous decision rule ("raise the
+# default only if Dice improves across the board"): Dice improved from 0.271
+# (npeaks=1) to 0.321 (npeaks=2), confirmed in held-out subjects, with no
+# further gain at 3 or 5 peaks, at a consistent candidate-specificity cost of
+# 0.033 (approx. 4.1% relative). 1 remains selectable via --npeaks 1. The
+# observations carried over from the call site (commit a6ac60e) are confirmed:
 #   - on the anom dataset, npeaks >= 2 changes results relative to 1
 #   - npeaks 2, 3 and 5 are stable, with minimal perturbation between them
-# The decision rule: raise the default only if Dice improves across the board.
-DEFAULT_NPEAKS = 1
+DEFAULT_NPEAKS = 2
 
 # --- B-value threshold for partitioning b=0 vs DWI volumes ---
 #

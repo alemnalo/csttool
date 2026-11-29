@@ -35,9 +35,14 @@ from csttool.defaults import DEFAULT_NPEAKS
 # The default itself
 # ---------------------------------------------------------------------------
 
-def test_production_default_is_one():
-    """1 is the production default. Changing it is a separate, evidence-gated decision."""
-    assert DEFAULT_NPEAKS == 1
+def test_production_default_is_two():
+    """2 is the production default.
+
+    Raised from 1 after the TractoInferno evaluation (thesis Section 4.3.3)
+    satisfied the previous evidence gate: Dice improved across the board
+    (0.271 -> 0.321, held-out confirmed, no further gain at 3 or 5).
+    """
+    assert DEFAULT_NPEAKS == 2
 
 
 # ---------------------------------------------------------------------------
@@ -70,10 +75,14 @@ def _estimate_with(npeaks, gtab, **kwargs):
 _SENTINEL = object()
 
 
-def test_estimate_directions_defaults_to_one(synthetic_gtab):
-    """Omitting npeaks must behave exactly as the previous hard-coded value did."""
+def test_estimate_directions_defaults_to_two(synthetic_gtab):
+    """Omitting npeaks must behave exactly as ``--npeaks 2`` does.
+
+    The default was raised from 1 to 2 after the TractoInferno evaluation
+    (thesis Section 4.3.3) satisfied the evidence gate; see CHANGELOG.
+    """
     kwargs = _estimate_with(_SENTINEL, synthetic_gtab)
-    assert kwargs["npeaks"] == 1
+    assert kwargs["npeaks"] == 2
 
 
 @pytest.mark.parametrize("npeaks", [1, 2, 3, 5])
