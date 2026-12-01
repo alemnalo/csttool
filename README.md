@@ -78,7 +78,15 @@ If `dcm2niix` is not on `PATH`, csttool falls back to `dicom2nifti`. The fallbac
 csttool fetch-data --accept-fsl-license
 ```
 
-Downloads the FMRIB58_FA template and Harvard-Oxford atlas under the FSL non-commercial license.
+Downloads the FMRIB58_FA template and the Harvard-Oxford (and JHU)
+atlases under the FSL non-commercial license, verifying each file against
+a pinned SHA-256 checksum. Each file is first fetched from its direct URL
+on the FSL GitLab instance; if that host is unreachable or the download
+fails verification, the file is instead extracted from the pinned official
+FSL conda package (`fsl-data_standard-2208.0-0`, `fsl-data_atlases-2103.0-0`),
+re-verified, and installed atomically. Each package is downloaded at most
+once per invocation, already-installed files are skipped, and a file is
+reported as failed only when both sources fail for it.
 
 ### Development install
 

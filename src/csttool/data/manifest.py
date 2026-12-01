@@ -27,6 +27,8 @@ DATA_MANIFEST: Dict[str, Dict[str, Any]] = {
         "version": "FSL data_standard",
         "fsl_tag": "2208.0",
         "size_bytes": 2641696,
+        "package_url": "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/noarch/fsl-data_standard-2208.0-0.tar.bz2",
+        "package_member": "data/standard/FMRIB58_FA_1mm.nii.gz",
     },
     "fmrib58_fa/FMRIB58_FA-skeleton_1mm.nii.gz": {
         "sha256": "db7a69531396504ecf1555061831dd909c524b6d5575d5c1b280a340eea9c8de",
@@ -35,6 +37,8 @@ DATA_MANIFEST: Dict[str, Dict[str, Any]] = {
         "version": "FSL data_standard",
         "fsl_tag": "2208.0",
         "size_bytes": 533933,
+        "package_url": "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/noarch/fsl-data_standard-2208.0-0.tar.bz2",
+        "package_member": "data/standard/FMRIB58_FA-skeleton_1mm.nii.gz",
     },
 
     # Harvard-Oxford atlases (1mm resolution)
@@ -45,6 +49,8 @@ DATA_MANIFEST: Dict[str, Dict[str, Any]] = {
         "version": "FSL data_atlases",
         "fsl_tag": "2103.0",
         "size_bytes": 138203,
+        "package_url": "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/noarch/fsl-data_atlases-2103.0-0.tar.bz2",
+        "package_member": "data/atlases/HarvardOxford/HarvardOxford-cort-maxprob-thr25-1mm.nii.gz",
     },
     "harvard_oxford/HarvardOxford-sub-maxprob-thr25-1mm.nii.gz": {
         "sha256": "5772ccce4a0444c9b29c071390db086b7bb0e2074662d2ccecc8c9820fff0fa7",
@@ -53,6 +59,8 @@ DATA_MANIFEST: Dict[str, Dict[str, Any]] = {
         "version": "FSL data_atlases",
         "fsl_tag": "2103.0",
         "size_bytes": 166519,
+        "package_url": "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/noarch/fsl-data_atlases-2103.0-0.tar.bz2",
+        "package_member": "data/atlases/HarvardOxford/HarvardOxford-sub-maxprob-thr25-1mm.nii.gz",
     },
 
     # Harvard-Oxford atlases (2mm resolution)
@@ -63,6 +71,8 @@ DATA_MANIFEST: Dict[str, Dict[str, Any]] = {
         "version": "FSL data_atlases",
         "fsl_tag": "2103.0",
         "size_bytes": 27867,
+        "package_url": "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/noarch/fsl-data_atlases-2103.0-0.tar.bz2",
+        "package_member": "data/atlases/HarvardOxford/HarvardOxford-cort-maxprob-thr25-2mm.nii.gz",
     },
     "harvard_oxford/HarvardOxford-sub-maxprob-thr25-2mm.nii.gz": {
         "sha256": "72140df8117250d915b753ca2937e078c917525d206e6185e2c1b4ab703fbfcc",
@@ -71,6 +81,32 @@ DATA_MANIFEST: Dict[str, Dict[str, Any]] = {
         "version": "FSL data_atlases",
         "fsl_tag": "2103.0",
         "size_bytes": 36627,
+        "package_url": "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/noarch/fsl-data_atlases-2103.0-0.tar.bz2",
+        "package_member": "data/atlases/HarvardOxford/HarvardOxford-sub-maxprob-thr25-2mm.nii.gz",
+    },
+
+    # JHU ICBM-DTI-81 white-matter label atlas (MNI152). Source of the
+    # posterior-limb-of-internal-capsule (PLIC) seed ROIs for the preferred
+    # CST pipeline: label 19 = PLIC right, 20 = PLIC left.
+    "jhu/JHU-ICBM-labels-1mm.nii.gz": {
+        "sha256": "3c3f5d2f1250a3df60982acff35a75b99fd549a05d5f8124a63f78221aa0ec16",
+        "source_url": "https://git.fmrib.ox.ac.uk/fsl/data_atlases/-/raw/2103.0/JHU/JHU-ICBM-labels-1mm.nii.gz",
+        "license": "FSL non-commercial",
+        "version": "JHU-ICBM-DTI-81 (FSL data_atlases)",
+        "fsl_tag": "2103.0",
+        "size_bytes": 52088,
+        "package_url": "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/noarch/fsl-data_atlases-2103.0-0.tar.bz2",
+        "package_member": "data/atlases/JHU/JHU-ICBM-labels-1mm.nii.gz",
+    },
+    "jhu/JHU-ICBM-labels-2mm.nii.gz": {
+        "sha256": "79a3badf78e91c861a10ec5b8eb277e17e6558d39ef93bfd1e365e7464cb9ebf",
+        "source_url": "https://git.fmrib.ox.ac.uk/fsl/data_atlases/-/raw/2103.0/JHU/JHU-ICBM-labels-2mm.nii.gz",
+        "license": "FSL non-commercial",
+        "version": "JHU-ICBM-DTI-81 (FSL data_atlases)",
+        "fsl_tag": "2103.0",
+        "size_bytes": 9634,
+        "package_url": "https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/noarch/fsl-data_atlases-2103.0-0.tar.bz2",
+        "package_member": "data/atlases/JHU/JHU-ICBM-labels-2mm.nii.gz",
     },
 }
 

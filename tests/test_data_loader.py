@@ -196,10 +196,17 @@ class TestManifest:
     def test_manifest_entries_have_required_fields(self):
         """Test that all manifest entries have required fields."""
         required_fields = {"sha256", "source_url", "license", "version", "fsl_tag", "size_bytes"}
+        tier2_fields = {"package_url", "package_member"}
 
         for key, entry in DATA_MANIFEST.items():
-            assert set(entry.keys()) == required_fields, \
-                f"Entry {key} missing required fields"
+            if entry["fsl_tag"] is None:
+                # Tier 1: bundled with the package, no fetch sources.
+                assert set(entry.keys()) == required_fields, \
+                    f"Entry {key} missing required fields"
+            else:
+                # Tier 2: fetched, with the FSL package fallback mapping.
+                assert set(entry.keys()) == required_fields | tier2_fields, \
+                    f"Entry {key} missing required fields"
 
             # Check SHA256 format (64 hex chars)
             assert len(entry["sha256"]) == 64, f"Invalid SHA256 for {key}"
