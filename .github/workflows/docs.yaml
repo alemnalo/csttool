@@ -17,7 +17,11 @@ jobs:
       
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.x
+          # Pinned, not 3.x: the docs job only needs a stable interpreter,
+          # and python-gdcm (a hard dependency of dicom2nifti) has no wheels
+          # for brand-new CPython versions, so a fresh 3.x resolved to 3.15
+          # and its source build (scikit-build/cmake) failed the job.
+          python-version: "3.12"
       
       - run: pip install -e . mkdocs-material mkdocstrings[python] pymdown-extensions
 

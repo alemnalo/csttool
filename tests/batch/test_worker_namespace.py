@@ -227,3 +227,21 @@ def test_config_hash_is_stable_for_a_fixed_config(tmp_path):
     assert compute_config_hash(config) == (
         "4c2757bf8b9652b54a0db7a8366e2c1526d2c62b10886f2009c378d6299213ec"
     )
+
+
+def test_config_hash_is_platform_independent():
+    """Path values are hashed as POSIX strings, so the same logical config
+    hashes identically on Windows and POSIX (regression: ``str(Path)`` uses
+    backslashes on Windows, which moved every hash and broke resume markers
+    and the pinned-hash test on the Windows CI matrix)."""
+    from pathlib import PurePosixPath, PureWindowsPath
+
+    common = dict(denoise_method="mppca", preprocessing=True, generate_pdf=False)
+    posix_config = BatchConfig(out=PurePosixPath("/fixed/out"), **common)
+    windows_config = BatchConfig(out=PureWindowsPath("\\fixed\\out"), **common)
+
+    assert compute_config_hash(windows_config) == compute_config_hash(posix_config)
+    # And both equal the pinned value from the stability test above.
+    assert compute_config_hash(windows_config) == (
+        "4c2757bf8b9652b54a0db7a8366e2c1526d2c62b10886f2009c378d6299213ec"
+    )
