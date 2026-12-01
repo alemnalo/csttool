@@ -7,7 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-01
+
 ### Added
+- **`fetch-data`: FSL conda package fallback for atlas downloads.** Every
+  Tier-2 manifest entry now carries `package_url` / `package_member`, the
+  pinned official FSL conda package (`fsl-data_standard-2208.0-0`,
+  `fsl-data_atlases-2103.0-0`) and the exact archive member that matches its
+  SHA-256 checksum (verified against the real archives). When the direct
+  `git.fmrib.ox.ac.uk` URL fails or fails verification — as observed on
+  31 Oct 2026, when all six then-listed direct downloads died with the TLS
+  connection closed — the member is extracted from the package into a
+  temporary file, re-verified, and installed atomically. Each package is
+  fetched at most once per invocation (including failed fetches), valid
+  installed files are skipped without network access, temporary files are
+  cleaned up on every failure path, and a file is reported as failed only
+  when both sources fail for it, with the per-source reason. Regression
+  tests: `tests/test_fetch_data_fallback.py` (local archive fixtures and
+  stubbed downloads; no network). `csttool doctor` passes against an
+  isolated installation populated entirely through the fallback.
 
 - **`--tracking-mode preferred`: role-separated, PLIC-seeded CST pipeline**
   (`extract/modules/plic_cst.py`, `extract/modules/plic_seeding.py`). Brain
