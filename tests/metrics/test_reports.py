@@ -222,7 +222,7 @@ def test_html_report_backward_compatibility_old_data():
         assert html_path.exists()
 
         # Verify HTML contains expected content
-        html_content = html_path.read_text()
+        html_content = html_path.read_text(encoding="utf-8")
         assert 'test_subject' in html_content
         assert 'FA' in html_content
         # Should have fallback median values (using mean as fallback)
@@ -320,7 +320,7 @@ class TestProvenanceInHtmlReport:
                 sample_comparison, viz_paths, tmpdir, "test_subject",
                 metadata=metadata,
             )
-            html_content = html_path.read_text()
+            html_content = html_path.read_text(encoding="utf-8")
 
             assert 'Reproducibility' in html_content
             assert 'Intel(R) Core(TM) i7-13700K' in html_content
@@ -347,7 +347,7 @@ class TestProvenanceInHtmlReport:
             html_path = save_html_report(
                 sample_comparison, viz_paths, tmpdir, "test_subject",
             )
-            html_content = html_path.read_text()
+            html_content = html_path.read_text(encoding="utf-8")
 
             assert html_path.exists()
             # Should still contain the section heading with fallback message
@@ -371,7 +371,7 @@ class TestProvenanceInHtmlReport:
                 sample_comparison, viz_paths, tmpdir, "test_subject",
                 metadata=metadata,
             )
-            html_content = html_path.read_text()
+            html_content = html_path.read_text(encoding="utf-8")
 
             assert 'Reproducibility' in html_content
             assert '3.10.12' in html_content
@@ -403,7 +403,7 @@ class TestProvenanceInHtmlReport:
                 sample_comparison, viz_paths, tmpdir, "test_subject",
                 metadata=metadata,
             )
-            html_content = html_path.read_text()
+            html_content = html_path.read_text(encoding="utf-8")
 
             assert 'Reproducibility' in html_content
             # Should not crash; N/A placeholders for missing values
@@ -444,7 +444,7 @@ class TestUncertaintySerialization:
 
     def _report(self, comparison, tmp_path):
         path = save_json_report(comparison, tmp_path, "sub-unc")
-        return json.loads(Path(path).read_text())
+        return json.loads(Path(path).read_text(encoding="utf-8"))
 
     def test_uncertainty_block_is_written(self, sample_comparison, tmp_path):
         block = self._report(sample_comparison, tmp_path)["metrics"]["uncertainty"]

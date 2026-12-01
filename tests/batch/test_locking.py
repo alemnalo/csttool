@@ -46,7 +46,7 @@ def test_subject_lock_flow(tmp_path):
 
 def test_lock_metadata_content(tmp_path):
     lock = acquire_batch_lock(tmp_path)
-    content = lock.lock_file.read_text()
+    content = lock.lock_file.read_text(encoding="utf-8")
     import json
     data = json.loads(content)
     assert "pid" in data
