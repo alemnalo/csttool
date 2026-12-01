@@ -926,7 +926,11 @@ def save_html_report(
 
     # Load template and CSS
     template = _jinja_env.get_template("report.html.j2")
-    css = (_TEMPLATE_DIR / "report.css").read_text()
+    # encoding="utf-8": the CSS carries UTF-8 typographic characters in its
+    # comments; a bare read_text() decodes with the Windows ANSI codec there,
+    # which either mojibakes the comments or (on a 0x9d byte) raises
+    # UnicodeDecodeError.
+    css = (_TEMPLATE_DIR / "report.css").read_text(encoding="utf-8")
 
     # Render template with context
     html_content = template.render(css=css, **context)
