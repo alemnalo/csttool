@@ -183,7 +183,15 @@ def validate_tractogram_coordinates(
 
     # Load tractogram with reference
     try:
-        sft = load_tractogram(tractogram_path, ref_img, to_space=Space.RASMM)
+        # The reference is passed as a path string, not the loaded nibabel
+        # image: dipy's load_tractogram accepts an image object only from
+        # 1.12.1 (there are no cp310 wheels for 1.12.x, so Python 3.10
+        # environments resolve dipy 1.11.0, whose get_reference_info
+        # rejects Nifti1Image objects outright). The string form is
+        # supported by every dipy in the supported range and loads the
+        # same header dipy would read from the image.
+        sft = load_tractogram(str(tractogram_path), str(reference_path),
+                              to_space=Space.RASMM)
 
         # Check if load_tractogram returned a valid SFT (it may return False on error)
         if sft is False or sft is None or not hasattr(sft, 'streamlines'):

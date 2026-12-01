@@ -8,7 +8,7 @@ import hashlib
 import logging
 import argparse
 import multiprocessing
-from pathlib import Path
+from pathlib import Path, PurePath
 from dataclasses import dataclass, field, asdict
 from typing import List, Optional, Literal, Dict, Any
 from datetime import datetime
@@ -80,8 +80,17 @@ def compute_config_hash(config: BatchConfig) -> str:
     # Actually, almost everything in BatchConfig affects output except force/keep_work/timeout.
     data = asdict(config)
     excluded = {'force', 'keep_work', 'timeout_minutes'}
-    filtered = {k: str(v) for k, v in data.items() if k not in excluded}
-    
+    # Path fields are hashed as POSIX paths so the hash does not depend on the
+    # platform's path separator: a config moved between Windows and POSIX
+    # keeps its hash, which feeds the batch resume check (`_done.json`
+    # markers). On POSIX, Path.as_posix() == str(Path), so existing markers
+    # written on Linux/macOS stay comparable.
+    filtered = {
+        k: (v.as_posix() if isinstance(v, PurePath) else str(v))
+        for k, v in data.items()
+        if k not in excluded
+    }
+
     config_json = json.dumps(filtered, sort_keys=True)
     return hashlib.sha256(config_json.encode('utf-8')).hexdigest()
 

@@ -27,6 +27,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stubbed downloads; no network). `csttool doctor` passes against an
   isolated installation populated entirely through the fallback.
 
+### Fixed
+
+- **CI (Windows): `compute_config_hash` is now platform-independent.** Path
+  values in `BatchConfig` are hashed as POSIX strings (`Path.as_posix()`);
+  `str(Path)` uses backslashes on Windows, so every config hash — and the
+  pinned-hash regression test — differed between the Windows and POSIX
+  matrices, breaking batch resume markers if a batch directory is moved
+  across platforms. On POSIX the hash is byte-identical to the previous
+  implementation, so existing `_done.json` markers stay comparable. New
+  regression test: `test_config_hash_is_platform_independent`.
+- **CI (Python 3.10): coordinate validation passes the reference as a path
+  string.** dipy 1.12.x publishes no cp310 wheels, so Python 3.10
+  environments resolve dipy 1.11.0, whose `get_reference_info` rejects a
+  loaded `Nifti1Image` object outright (`TypeError: Input reference is not
+  one of the supported format`), failing the unmocked extraction integration
+  test. `load_tractogram` now receives `str(reference_path)` — accepted by
+  every dipy in the supported range, and equivalent on 1.12.1.
+- **CI (docs deploy): the docs job pins `python-version: "3.12"`** instead of
+  `3.x`. A fresh `3.x` resolved to CPython 3.15, where `python-gdcm` (a hard
+  dependency of `dicom2nifti`) has no wheel and its scikit-build/cmake source
+  build failed the job. The docs build needs a stable interpreter, not the
+  newest one.
+
 - **`--tracking-mode preferred`: role-separated, PLIC-seeded CST pipeline**
   (`extract/modules/plic_cst.py`, `extract/modules/plic_seeding.py`). Brain
   support, model-fit mask, seed mask and stopping model are resolved as
