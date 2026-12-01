@@ -21,9 +21,11 @@ def test_truncated_nifti_load_raises_clear_error(truncated_nifti, valid_dwi_nift
     trunc_path = truncated_nifti
     data_dir = trunc_path.parent
     # Reuse the valid sidecars (dwi.bval / dwi.bvec) by naming the truncated
-    # file to match the valid stem so load_dataset finds the gradients. The
-    # rename overwrites the valid dwi.nii.gz (fine: tmp_path is per-test).
-    trunc_path = trunc_path.rename(data_dir / "dwi.nii.gz")
+    # file to match the valid stem so load_dataset finds the gradients.
+    # Path.replace (os.replace) overwrites the valid dwi.nii.gz on every
+    # platform: Path.rename cannot replace an existing file on Windows
+    # (WinError 183) and failed the CI matrix there.
+    trunc_path = trunc_path.replace(data_dir / "dwi.nii.gz")
     with pytest.raises(ValueError, match="truncated") as exc_info:
         load_dataset(str(data_dir), "dwi")
     assert "dwi.nii.gz" in str(exc_info.value)

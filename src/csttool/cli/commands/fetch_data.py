@@ -116,7 +116,11 @@ def _download_file(url: str, dest_path: Path, expected_sha256: str) -> str | Non
             temp_path.unlink()
             return reason
 
-        temp_path.rename(dest_path)
+        # replace, not rename: the destination can legitimately exist here
+        # (an installed copy that failed verification), and Path.rename
+        # cannot overwrite on Windows (WinError 183). Path.replace is
+        # atomic on POSIX and overwrites everywhere.
+        temp_path.replace(dest_path)
         size_mb = dest_path.stat().st_size / (1024 * 1024)
         print(f"  ✓ Downloaded and verified {dest_path.name} ({size_mb:.2f} MB)")
         return None
@@ -199,7 +203,10 @@ def _install_member_from_package(package_path: Path, member: str,
         if not verify_checksum(temp_path, expected_sha256):
             return f"extracted member {member!r} failed checksum verification"
 
-        temp_path.rename(dest_path)
+        # replace, not rename: the destination can legitimately exist here
+        # (an installed copy that failed verification), and Path.rename
+        # cannot overwrite on Windows (WinError 183).
+        temp_path.replace(dest_path)
         size_mb = dest_path.stat().st_size / (1024 * 1024)
         print(f"  ✓ Installed {dest_path.name} from package ({size_mb:.2f} MB)")
         return None
