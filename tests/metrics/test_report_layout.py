@@ -208,7 +208,7 @@ def rendered_html(tmp_path):
         comparison, viz, tmp_path, "sub-x", version="0.5.0",
         space="Native Space", metadata=full_metadata(), fa_affine=aff,
     )
-    return html.read_text()
+    return html.read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
@@ -246,7 +246,7 @@ class TestHtmlStructure:
         )
         assert "qc_has_colorbar" not in context
         template = (Path(__file__).parents[2] / "src" / "csttool" / "metrics"
-                    / "modules" / "templates" / "report.html.j2").read_text()
+                    / "modules" / "templates" / "report.html.j2").read_text(encoding="utf-8")
         for key in context:
             assert key in template, f"context key {key!r} is never read"
 
@@ -433,7 +433,7 @@ class TestNodeHomologyLine:
         return save_html_report(
             comparison, {}, tmp_path, name, version="0.5.0", space="Native Space",
             metadata=full_metadata(), fa_affine=RAS_AFFINE,
-        ).read_text()
+        ).read_text(encoding="utf-8")
 
     AVAILABLE = {
         "max_abs_z_difference_mm": 6.42, "length_difference_mm": -7.94,
@@ -529,7 +529,7 @@ class TestHtmlBackwardCompat:
         html = save_html_report(
             comparison, {}, tmp_path, "legacy-sub", version="0.5.0",
             space="Native Space", metadata=full_metadata(), fa_affine=RAS_AFFINE,
-        ).read_text()
+        ).read_text(encoding="utf-8")
         length_cell_left = "85.0 ± 12.0"
         assert length_cell_left in html  # mean +/- SD still shown
         # The Length median column must be an em dash, NOT the mean.
@@ -551,7 +551,7 @@ class TestHtmlBackwardCompat:
         html = save_html_report(
             comparison, {}, tmp_path, "empty-meta", version="0.5.0",
             space="Native Space", metadata={}, fa_affine=RAS_AFFINE,
-        ).read_text()
+        ).read_text(encoding="utf-8")
         assert "CST Analysis Report" in html
         assert "N/A" in html  # missing acquisition fields render N/A
 
@@ -603,7 +603,7 @@ class TestOrientationCode:
             html = save_html_report(
                 make_comparison(), {}, tmp_path, f"sub-{expected}", version="0.5.0",
                 space="Native Space", metadata=full_metadata(), fa_affine=affine,
-            ).read_text()
+            ).read_text(encoding="utf-8")
             assert f">{expected}<" in html
             other = "LAS" if expected == "RAS" else "RAS"
             assert f">{other}<" not in html
@@ -839,7 +839,7 @@ class TestProfileMatrixIqrBands:
         path = plot_profile_matrix(
             comparison["left"], comparison["right"], tmp_path, "sub-side"
         )
-        sidecar = json.loads(path.with_suffix(".json").read_text())
+        sidecar = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         assert sidecar["Panel"] == "profile-matrix"
         assert sidecar["Band"] == "interquartile range across contributing streamlines"
         assert sidecar["BandDrawn"] is True
@@ -920,7 +920,7 @@ class TestReportFiguresMatchCss:
             PROFILE_MATRIX_SIZE_MM, QC_STRIP_WIDTH_MM,
         )
 
-        css = (_TEMPLATE_DIR / "report.css").read_text()
+        css = (_TEMPLATE_DIR / "report.css").read_text(encoding="utf-8")
         assert f".profile-matrix" in css
         assert f"width: {PROFILE_MATRIX_SIZE_MM[0]:g}mm" in css
         assert f".qc-strip" in css
@@ -934,7 +934,7 @@ class TestReportFiguresMatchCss:
         silently break the 1 pt = 1 pt guarantee its type sizes rest on."""
         from csttool.metrics.modules.reports import _TEMPLATE_DIR
 
-        css = (_TEMPLATE_DIR / "report.css").read_text()
+        css = (_TEMPLATE_DIR / "report.css").read_text(encoding="utf-8")
         block = css.split(".qc-strip {", 1)[1].split("}", 1)[0]
         assert "height" not in block
 
