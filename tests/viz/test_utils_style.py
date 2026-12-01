@@ -94,7 +94,7 @@ class TestSingleExportPath:
         root = self._repo_root()
         offenders = []
         for rel in self.VIZ_MODULES:
-            for i, line in enumerate((root / rel).read_text().splitlines(), 1):
+            for i, line in enumerate((root / rel).read_text(encoding="utf-8").splitlines(), 1):
                 if "dpi=" in line and "SAVEFIG_DPI" not in line \
                         and "PROTOTYPE_DPI" not in line and not line.lstrip().startswith("#"):
                     offenders.append(f"{rel}:{i}: {line.strip()}")
@@ -104,7 +104,7 @@ class TestSingleExportPath:
         root = self._repo_root()
         offenders = []
         for rel in self.VIZ_MODULES:
-            for i, line in enumerate((root / rel).read_text().splitlines(), 1):
+            for i, line in enumerate((root / rel).read_text(encoding="utf-8").splitlines(), 1):
                 stripped = line.strip()
                 if stripped.startswith("#"):
                     continue

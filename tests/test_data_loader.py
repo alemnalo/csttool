@@ -268,7 +268,7 @@ class TestLicensing:
         ref = files("csttool.data").joinpath("LICENSES", "MNI152_LICENSE.txt")
         with as_file(ref) as path:
             assert path.exists()
-            content = path.read_text()
+            content = path.read_text(encoding="utf-8")
             assert "McGill" in content or "MNI" in content
 
     def test_fsl_license_exists(self):
@@ -278,5 +278,5 @@ class TestLicensing:
         ref = files("csttool.data").joinpath("LICENSES", "FSL_LICENSE.txt")
         with as_file(ref) as path:
             assert path.exists()
-            content = path.read_text()
+            content = path.read_text(encoding="utf-8")
             assert "FSL" in content or "Oxford" in content
